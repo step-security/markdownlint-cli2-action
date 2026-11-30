@@ -74651,7 +74651,7 @@ const fixableRuleNames = (/* unused pure expression or super */ null && ([
   "MD054", "MD058", "MD060"
 ]));
 const homepage = "https://github.com/DavidAnson/markdownlint";
-const version = "0.42.1";
+const version = "0.42.2";
 
 // EXTERNAL MODULE: ./node_modules/markdownlint/lib/defer-require.cjs
 var defer_require = __nccwpck_require__(9489);
@@ -91996,8 +91996,30 @@ var shared = __nccwpck_require__(3408);
 /** @typedef {import("micromark-util-types").State} State */
 /** @typedef {import("micromark-util-types").Token} Token */
 /** @typedef {import("micromark-util-types").Tokenizer} Tokenizer */
+/** @typedef {import("micromark-util-types").TokenType} TokenType */
 /** @typedef {import("markdownlint").MicromarkToken} MicromarkToken */
 /** @typedef {typeof import("./micromark-types.d.mts")} _ambient_ */
+
+/** @type {TokenType[]} */
+const eventTokenTypesToReplicate = [
+  "attentionSequence",
+  "autolink",
+  "autolinkEmail",
+  "autolinkMarker",
+  "autolinkProtocol",
+  "codeTextData",
+  "codeTextPadding",
+  "codeTextSequence",
+  "data",
+  "htmlText",
+  "htmlTextData",
+  "lineEnding",
+  "mathText",
+  "mathTextData",
+  "mathTextPadding",
+  "mathTextSequence"
+];
+const eventTypesToReplicate = new Set(eventTokenTypesToReplicate);
 
 /**
  * Gets a modified micromark-extension-directive without support for inline directives.
@@ -92103,7 +92125,7 @@ function getEvents(
           .filter((event) => {
             const [ , eventToken ] = event;
             const { type } = eventToken;
-            return (type === "data") || (type === "lineEnding");
+            return eventTypesToReplicate.has(type);
           });
 
         // Determine the type of the undefined reference
@@ -94488,7 +94510,7 @@ function getEffectiveConfig(ruleList, config, aliasToRuleNames) {
     let severity = "error";
     let effectiveValue = {};
     if (value) {
-      if (value instanceof Object) {
+      if ((value instanceof Object) || (Object.getPrototypeOf(value) === null)) {
         /** @type {{ enabled?: boolean, severity?: "error" | "warning" }} */
         const valueObject = value;
         enabled = (valueObject.enabled === undefined) || !!valueObject.enabled;
@@ -95915,7 +95937,7 @@ const appendToArray = (destination, source) => {
 // @ts-check
 
 const packageName = "markdownlint-cli2";
-const packageVersion = "0.24.1";
+const packageVersion = "0.24.2";
 
 const libraryName = "markdownlint";
 
