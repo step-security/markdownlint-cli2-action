@@ -1,7 +1,7 @@
 {
   "name": "@step-security/markdownlint-cli2-action",
   "private": true,
-  "version": "25.0.0",
+  "version": "25.1.0",
   "description": "A GitHub Action to run the markdownlint-cli2 tool for linting Markdown/CommonMark files with the markdownlint library",
   "author": "step-security",
   "publisher": "step-security",
@@ -18,17 +18,17 @@
   },
   "dependencies": {
     "@actions/core": "3.0.1",
-    "axios": "^1.20.0",
-    "markdownlint-cli2": "^0.24.0"
+    "axios": "^1.22.0",
+    "markdownlint-cli2": "0.24.2"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@stylistic/eslint-plugin": "5.10.0",
     "@vercel/ncc": "0.45.0",
-    "eslint": "10.12.0",
+    "eslint": "10.15.0",
     "eslint-package-json": "3.0.0",
-    "eslint-plugin-n": "18.4.1",
-    "eslint-plugin-unicorn": "78.0.0"
+    "eslint-plugin-n": "18.5.0",
+    "eslint-plugin-unicorn": "79.0.0"
   },
   "keywords": [
     "markdown",
